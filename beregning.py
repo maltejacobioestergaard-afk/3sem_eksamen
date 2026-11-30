@@ -19,14 +19,14 @@ Finance = pd.read_csv("Finance.csv")
 # )
 # Finance_wide.to_csv("Pivoterede_finance.csv", index=False)
 
-print(Companies["Status"].unique())
+# print(Companies["Status"].unique())
 
-status = Companies["Status"].str.upper()
+# status = Companies["Status"].str.upper()
 
-Companies["StatusKategori"] = "Ophørt"
-Companies.loc[status.isin(["AKTIV", "NORMAL", "FREMTID"]), "StatusKategori"] = "Aktiv"
-Companies.loc[status.str.contains("KONKURS", na=False), "StatusKategori"] = "Konkurs"
-Companies.loc[status.str.startswith("UNDER", na=False), "StatusKategori"] = "Under afvikling"
+# Companies["StatusKategori"] = "Ophørt"
+# Companies.loc[status.isin(["AKTIV", "NORMAL", "FREMTID"]), "StatusKategori"] = "Aktiv"
+# Companies.loc[status.str.contains("KONKURS", na=False), "StatusKategori"] = "Konkurs"
+# Companies.loc[status.str.startswith("UNDER", na=False), "StatusKategori"] = "Under afvikling"
 
-print(Companies["StatusKategori"].value_counts())
-Companies.to_csv("Companies_status.csv", index=False)
+# print(Companies["StatusKategori"].value_counts())
+# Companies.to_csv("Companies_status.csv", index=False)
