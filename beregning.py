@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 Companies = pd.read_csv("Companies.csv", skipinitialspace=True)
 Finance = pd.read_csv("Finance.csv")
 
@@ -10,9 +11,9 @@ Finance = pd.read_csv("Finance.csv")
 # Sammenkobling: hvor mange Cvr fra Companies findes i Finance og omvendt? Det viser, hvor meget af datagrundlaget der har regnskabstal.
 # Finance: hvilke år og nøgletal er dækket? Kig efter outliers og negative værdier.
 
-#Grupperede så hvert cvr har alt information under sig.
+# Grupperede så hvert cvr har alt information under sig.
 # Finance_wide = (
-#     Finance.groupby(["CVR", "LocalName"])["Value"]
+#     Finance.groupby(["CVR", "SlutDato", "LocalName"])["Value"]
 #     .first()
 #     .unstack()
 #     .reset_index()
@@ -30,3 +31,4 @@ Finance = pd.read_csv("Finance.csv")
 
 # print(Companies["StatusKategori"].value_counts())
 # Companies.to_csv("Companies_status.csv", index=False)
+
