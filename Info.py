@@ -15,7 +15,7 @@ companies = pd.read_csv("Companies.csv", skipinitialspace=True)
 #  5   Cvr          int64  
 #  6   Status       object 
 
-finance = pd.read_csv("Finance.csv")
+# finance = pd.read_csv("Finance.csv")
 
 # finance.info()
 # print(finance.describe(include="all"))
