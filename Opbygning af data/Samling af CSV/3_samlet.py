@@ -1,9 +1,12 @@
 import pandas as pd
 
-
-
 Companies = pd.read_csv("Companies_status.csv")
 Finance = pd.read_csv("Pivoterede_finance.csv")
+Aarhus = pd.read_csv("aarhus_adresser.csv", dtype=str, usecols=["cvr", "adresse", "kommune"])
+
+# Fjern fejl-linjer (401/404) og dubletter i adresserne
+Aarhus = Aarhus[Aarhus.adresse.notna()].drop_duplicates("cvr")
+Aarhus["cvr"] = Aarhus["cvr"].astype("int64")
 
 samlet = pd.merge(
     Companies,
@@ -13,10 +16,32 @@ samlet = pd.merge(
     how="left"
 ).drop(columns="CVR")
 
+# Tilføj Aarhus-adresser (kun adresse og kommune)
+samlet = pd.merge(
+    samlet,
+    Aarhus,
+    left_on="Cvr",
+    right_on="cvr",
+    how="left"
+).drop(columns="cvr")
+
+# Tilføj koordinater (lat/lon) fra OpenStreetMap
+Koordinater = pd.read_csv("radar_api/koordinater_aarhus.csv", usecols=["cvr", "lat", "lon"])
+Koordinater = Koordinater.drop_duplicates("cvr")
+
+samlet = pd.merge(
+    samlet,
+    Koordinater,
+    left_on="Cvr",
+    right_on="cvr",
+    how="left"
+).drop(columns="cvr")
+
+# Flyt adresse ind som kolonne nr. 2
+samlet.insert(1, "adresse", samlet.pop("adresse"))
+
 print(samlet.shape)
 print(samlet.head())
-
-
 
 samlet.to_csv("Samlet_raa.csv", index=False)
 
@@ -46,6 +71,10 @@ datatyper = {
     "Status": "category",
     "StatusKategori": "category",
     "AverageNumberOfEmployees": "float64",
+    "adresse": "string",
+    "kommune": "category",
+    "lat": "float64",
+    "lon": "float64",
     **{kolonne: "float64" for kolonne in beloebskolonner},
 }
 
@@ -62,9 +91,6 @@ Samlet = pd.read_csv(
 
 # show_counts=True viser Non-Null Count, også ved store datasæt
 Samlet.info(show_counts=True)
-
-# R1: Samme CVR flere gange. Behold nyeste SlutDato
-Samlet = Samlet.sort_values("SlutDato", na_position="first").drop_duplicates("Cvr", keep="last")
 
 # R1: Samme CVR flere gange. Behold nyeste SlutDato
 Samlet = Samlet.sort_values("SlutDato", na_position="first").drop_duplicates("Cvr", keep="last")
