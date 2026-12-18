@@ -12,13 +12,13 @@ Finance = pd.read_csv("Finance.csv")
 # Finance: hvilke år og nøgletal er dækket? Kig efter outliers og negative værdier.
 
 # Grupperede så hvert cvr har alt information under sig.
-# Finance_wide = (
-#     Finance.groupby(["CVR", "SlutDato", "LocalName"])["Value"]
-#     .first()
-#     .unstack()
-#     .reset_index()
-# )
-# Finance_wide.to_csv("Pivoterede_finance.csv", index=False)
+Finance_wide = (
+    Finance.groupby(["CVR", "SlutDato", "LocalName"])["Value"]
+    .first()
+    .unstack()
+    .reset_index()
+)
+Finance_wide.to_csv("Pivoterede_finance.csv", index=False)
 
 # print(Companies["Status"].unique())
 
