@@ -15,7 +15,8 @@ Tallene i [ ] i kommentarerne henviser til designforslagene og deres principper:
 Molich regel 5 (koordinér): samme ord overalt, fx "Overskud"/"Underskud" i forklaring, filtre og liste.
 
 Start:  streamlit run bisview.py
-Data:   data/virksomheder_aarhus.csv (lavet af lav_kortdata.py)
+Data:   hentes fra vores API (server.py, start med `uvicorn server:app`), ét postnr ad gangen.
+        Kører API'et ikke, læses data/virksomheder_aarhus.csv (lavet af lav_kortdata.py).
 """
 import difflib
 import json
@@ -24,6 +25,7 @@ from pathlib import Path
 
 import folium
 import pandas as pd
+import requests
 import streamlit as st
 from folium.plugins import FastMarkerCluster
 from branca.element import MacroElement
@@ -33,6 +35,8 @@ from streamlit_folium import st_folium
 
 MAPPE = Path(__file__).resolve().parent
 DATAFIL = MAPPE / "data" / "virksomheder_aarhus.csv"
+API_URL = "http://127.0.0.1:8000"   # vores eget API (server.py)
+API_NOEGLE = "kort-intern"          # intern nøgle: ingen grænse, koster ikke noget
 STIL = [MAPPE / "stil" / "tokens.css", MAPPE / "stil" / "bisview.css"]  # designsystemet
 
 POSTNUMRE = {
@@ -140,9 +144,30 @@ def lille(tekst):
     return tekst[:1].lower() + tekst[1:]
 
 
+def hent_fra_api():
+    """Henter alle virksomheder fra vores API, ét postnr ad gangen.
+    Returnerer None, hvis API'et ikke kører."""
+    noegle = {"X-API-Key": API_NOEGLE}
+    try:
+        statistik = requests.get(API_URL + "/statistics", headers=noegle, timeout=30).json()
+    except requests.ConnectionError:
+        return None
+    dele = []
+    for raekke in statistik:
+        svar = requests.get(API_URL + "/companies", headers=noegle, timeout=30,
+                            params={"zipcode": raekke["postnr"], "maxSize": 100000})
+        dele.append(pd.DataFrame(svar.json()["companies"]))
+    return pd.concat(dele, ignore_index=True)
+
+
 @st.cache_data(show_spinner="Indlæser virksomheder ...")
 def indlæs(sti):
-    df = pd.read_csv(sti, encoding="utf-8-sig", dtype={"cvr": str, "postnr": str})
+    df = hent_fra_api()
+    if df is None:
+        print("API'et kører ikke - læser", sti)
+        df = pd.read_csv(sti, encoding="utf-8-sig", dtype={"cvr": str, "postnr": str})
+    else:
+        print("Data hentet fra API'et:", len(df), "virksomheder")
     for kol in ["resultat", "ansatte", "egenkapital", "bruttofortjeneste", "aktiver", "regnskabsaar",
                 "lat", "lon"]:
         df[kol] = pd.to_numeric(df.get(kol), errors="coerce")

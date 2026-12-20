@@ -7,3 +7,8 @@ pyproj
 streamlit>=1.40,<1.51
 folium>=0.18,<0.21
 streamlit-folium>=0.23,<0.26
+# nye endpoints (server.py) og tests (test_server.py)
+fastapi
+uvicorn
+httpx
+pytest
