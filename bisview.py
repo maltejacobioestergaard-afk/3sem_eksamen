@@ -36,7 +36,6 @@ from streamlit_folium import st_folium
 MAPPE = Path(__file__).resolve().parent
 DATAFIL = MAPPE / "data" / "virksomheder_aarhus.csv"
 API_URL = "http://127.0.0.1:8000"   # vores eget API (server.py)
-API_NOEGLE = "kort-intern"          # intern nøgle: ingen grænse, koster ikke noget
 STIL = [MAPPE / "stil" / "tokens.css", MAPPE / "stil" / "bisview.css"]  # designsystemet
 
 POSTNUMRE = {
@@ -147,14 +146,13 @@ def lille(tekst):
 def hent_fra_api():
     """Henter alle virksomheder fra vores API, ét postnr ad gangen.
     Returnerer None, hvis API'et ikke kører."""
-    noegle = {"X-API-Key": API_NOEGLE}
     try:
-        statistik = requests.get(API_URL + "/statistics", headers=noegle, timeout=30).json()
+        statistik = requests.get(API_URL + "/statistics", timeout=30).json()
     except requests.ConnectionError:
         return None
     dele = []
     for raekke in statistik:
-        svar = requests.get(API_URL + "/companies", headers=noegle, timeout=30,
+        svar = requests.get(API_URL + "/companies", timeout=30,
                             params={"zipcode": raekke["postnr"], "maxSize": 100000})
         dele.append(pd.DataFrame(svar.json()["companies"]))
     return pd.concat(dele, ignore_index=True)

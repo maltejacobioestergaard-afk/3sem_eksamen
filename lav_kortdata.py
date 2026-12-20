@@ -1,9 +1,9 @@
 """
-lav_kortdata.py - laver data/virksomheder_aarhus.csv, som kortet (kort.py) læser.
+lav_kortdata.py - laver data/virksomheder_aarhus.csv, som kortet (bisview.py) læser.
 
 1. Læs data/Samlet.csv (CVR + regnskab) og behold aktive virksomheder i Aarhus Kommune
 2. Giv kolonnerne de navne, kortet bruger
-3. Hent koordinater fra radar_api/koordinater_aarhus.csv (koblet på CVR-nummeret)
+3. Hent koordinater fra Opbygning af data/Koordinator/koordinater_aarhus.csv (koblet på CVR-nummeret)
 4. Gem data/virksomheder_aarhus.csv
 
 Kør:  python lav_kortdata.py
