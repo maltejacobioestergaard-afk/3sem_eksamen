@@ -16,10 +16,10 @@ Appen er bygget i Streamlit og henter sine data fra vores eget API, som er lavet
 ├── lav_kortdata.py          laver data/virksomheder_aarhus.csv
 ├── api.py                   login og kald til OTARIs BisView-API
 ├── requirements.txt
-├── radar_api/
-│   └── koordinater_aarhus.csv   koordinater pr. CVR
+├── Opbygning af data/       gruppens forbehandling af de udleverede filer
+│   ├── Samling af CSV/      rensning: Companies.csv + Finance.csv -> Samlet.csv
+│   └── Koordinator/         geokodning via OpenStreetMap -> koordinater_aarhus.csv
 └── data/
-    ├── Samlet.csv               CVR og regnskab for hele DK (ikke med i repoet, se nedenfor)
     └── virksomheder_aarhus.csv  det, API'et og appen læser
 ```
 
@@ -37,11 +37,10 @@ pip install -r requirements.txt
 
 ## Data
 
-`Samlet.csv` er for stor til at ligge almindeligt i git. Den ligger i Git LFS på branchen `SASBR` og er ikke med her. Sådan henter man den:
+De store CSV-filer i `Opbygning af data/` ligger i Git LFS. Hent dem efter clone med:
 
 ```bash
-git fetch
-git show origin/SASBR:Samlet.csv | git lfs smudge > data/Samlet.csv
+git lfs pull
 ```
 
 Derefter laver man filen, som API'et og appen bruger:
@@ -50,7 +49,7 @@ Derefter laver man filen, som API'et og appen bruger:
 python lav_kortdata.py
 ```
 
-Scriptet tager de aktive virksomheder i Aarhus fra `Samlet.csv`, kobler koordinaterne på fra `radar_api/koordinater_aarhus.csv` og gemmer resultatet i `data/virksomheder_aarhus.csv`.
+Scriptet tager de aktive virksomheder i Aarhus fra `Opbygning af data/Samling af CSV/Samlet.csv`, kobler koordinaterne på fra `Opbygning af data/Koordinator/koordinater_aarhus.csv` og gemmer resultatet i `data/virksomheder_aarhus.csv`.
 
 ## API'et
 
