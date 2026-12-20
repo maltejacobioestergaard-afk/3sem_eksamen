@@ -13,6 +13,7 @@ headers={"Authorization": f"Basic {signin_token}",
 "Content-Type": "application/x-www-form-urlencoded"},
 data={"grant_type": "client_credentials"},
 timeout = 30)
+print(resp.status_code, resp.text)
 access_token = resp.json()['access_token']
 api_header = {"Authorization": f"Bearer {access_token}"}
 BASE = "https://apim-prd-bisview.azure-api.net/eaaa"
