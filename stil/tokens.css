@@ -1,0 +1,252 @@
+/* Apple-inspireret — generated from tokens.json */
+:root, [data-theme="light"] {
+  --fill: #ffffff; /* Sidens baggrund. Ses også som de 12px hvide mellemrum mellem tiles. */
+  --fill-secondary: #fafafc; /* Åbne menuer og felter oven på fill. */
+  --fill-tertiary: #f5f5f7; /* Standardbaggrund for tiles og footer. */
+  --fill-gray: #1d1d1f; /* Neutral knap og kraftige flader. Tekst ovenpå: on-fill-gray. */
+  --fill-gray-hover: #272729; /* Hover på neutral knap. */
+  --fill-gray-active: #18181a; /* Tryk på neutral knap. */
+  --on-fill-gray: #ffffff; /* Tekst på fill-gray og dens hover/active. */
+  --fill-gray-secondary: #86868b; /* Grafiske markeringer, ikke baggrund for tekst. */
+  --fill-gray-tertiary: #d2d2d7; /* Hårfine linjer og rolige ikonknapper. Kun dekorativ som streg. */
+  --fill-gray-quaternary: #e8e8ed; /* Rolig flade til felter og bjælker. */
+  --fill-blue: #0071e3; /* Primær knap. Tekst ovenpå: on-fill-blue. */
+  --fill-blue-hover: #0076df; /* Hover på primær og sekundær knap. */
+  --fill-blue-active: #006edb; /* Tryk på primær og sekundær knap. */
+  --on-fill-blue: #ffffff; /* Tekst på fill-blue, fill-blue-hover og fill-blue-active. */
+  --fill-orange: #f56300; /* Markering af nyhed. Kun flade eller ikon; brug glyph-orange til tekst. */
+  --fill-orange-secondary: #fff9f4; /* Svag baggrund bag glyph-orange. */
+  --fill-green: #03a10e; /* Succes som flade eller ikon; brug glyph-green til tekst. */
+  --fill-green-secondary: #f5fff6; /* Svag baggrund bag glyph-green. */
+  --fill-red: #e30000; /* Fejl som flade eller ikon. */
+  --fill-red-secondary: #fff2f4; /* Svag baggrund bag glyph-red. */
+  --fill-yellow: #ffe045; /* Advarsel som flade. Aldrig som tekstfarve. */
+  --fill-yellow-secondary: #fffef2; /* Svag baggrund til advarsler, med glyph-gray som tekst. */
+  --glyph: #000000; /* Kraftigste tekst: overskrift over medierækker, aktiv prik. */
+  --glyph-gray: #1d1d1f; /* Overskrifter og brødtekst på fill, fill-secondary og fill-tertiary. */
+  --glyph-gray-secondary-alt: #424245; /* Links i footer og dæmpet brødtekst på fill og fill-tertiary. */
+  --glyph-gray-secondary: #6e6e73; /* Sekundær tekst og småt på fill og fill-tertiary. */
+  --glyph-gray-tertiary: #86868b; /* Kun ikoner og inaktive markeringer. Under 4.5:1, så aldrig tekst. */
+  --glyph-blue: #0066cc; /* Tekstlinks og sekundær knap på fill og fill-tertiary. */
+  --glyph-orange: #b64400; /* Ordet Nyhed og lignende labels på fill, fill-tertiary og fill-orange-secondary. */
+  --glyph-green: #008009; /* Succestekst på fill, fill-tertiary og fill-green-secondary. Altid med ord eller ikon. */
+  --glyph-red: #e30000; /* Fejltekst på fill og fill-red-secondary. Altid med ord eller ikon. */
+  --nav-background: rgba(255,255,255,0.8); /* Gennemskinnelig topbjælke. Kræver blur(20px) saturate(1.8) bagved. */
+  --nav-link: rgba(0,0,0,0.8); /* Links i topbjælken. Hover går til glyph. */
+  --dot: rgba(0,0,0,0.48); /* Inaktiv prik i DotNav. */
+  --dot-hover: rgba(0,0,0,0.72); /* Hover på prik. */
+  --dot-current: #000000; /* Aktiv prik. */
+  --focus-ring: #0071e3; /* 2px fokusramme, 1px afstand på links, 3px på knapper. */
+  --shadow-media: 3px 5px 30px 0px rgba(0,0,0,0.22); /* Kun under fritstående covers. Tiles, knapper og bjælker har ingen skygge. */
+}
+[data-theme="dark"] {
+  --fill: #000000;
+  --fill-secondary: #161617;
+  --fill-tertiary: #1d1d1f;
+  --fill-gray: #f5f5f7;
+  --fill-gray-hover: #ffffff;
+  --fill-gray-active: #ededf2;
+  --on-fill-gray: #000000;
+  --fill-gray-secondary: #6e6e73;
+  --fill-gray-tertiary: #424245;
+  --fill-gray-quaternary: #333336;
+  --fill-blue: #0071e3;
+  --fill-blue-hover: #0076df;
+  --fill-blue-active: #006edb;
+  --on-fill-blue: #ffffff;
+  --fill-orange: #f56300;
+  --fill-orange-secondary: #290d00;
+  --fill-green: #03a10e;
+  --fill-green-secondary: #002b03;
+  --fill-red: #ff3037;
+  --fill-red-secondary: #330000;
+  --fill-yellow: #ad8200;
+  --fill-yellow-secondary: #2b2000;
+  --glyph: #ffffff;
+  --glyph-gray: #f5f5f7;
+  --glyph-gray-secondary-alt: #d2d2d7;
+  --glyph-gray-secondary: #86868b;
+  --glyph-gray-tertiary: #6e6e73;
+  --glyph-blue: #2997ff;
+  --glyph-orange: #ff791b;
+  --glyph-green: #03a10e;
+  --glyph-red: #ff3037;
+  --nav-background: rgba(22,22,23,0.88);
+  --nav-link: rgba(255,255,255,0.8);
+  --dot: rgba(255,255,255,0.36);
+  --dot-hover: rgba(255,255,255,0.48);
+  --dot-current: rgba(255,255,255,0.8);
+  --focus-ring: #0071e3;
+}
+:root {
+  --tile-gap: 12px; /* Afstand mellem alle tiles og ud til kanten af halv-tile-rækken. */
+  --headline-gap: 6px; /* Overskrift til underlinje i stor tile. */
+  --cta-top-hero: 17px; /* Underlinje til knapper i stor tile. */
+  --cta-top-promo: 12px; /* Underlinje til knapper i halv tile. */
+  --cta-gap-hero: 17px; /* Mellem to knapper i stor tile. */
+  --cta-gap-promo: 14px; /* Mellem to knapper i halv tile. */
+  --hero-padding-top: 56px; /* Luft over indhold i stor tile. */
+  --hero-padding-bottom: 63px; /* Luft under indhold i stor tile. */
+  --promo-padding-top: 53px; /* Luft over indhold i halv tile. */
+  --promo-padding-bottom: 60px; /* Luft under indhold i halv tile. */
+  --content-gutter: 22px; /* Sidemargin i topbjælke og footer. */
+  --nav-link-padding: 8px; /* Vandret luft om hvert link i topbjælken. */
+  --media-gap: 13px; /* Mellem mediekort. */
+  --media-padding-inline: 48px; /* Vandret luft i mediekortets bundlinje. */
+  --media-padding-bottom: 40px; /* Luft under mediekortets bundlinje. */
+  --button-x: 16px; /* Knap standard, vandret. */
+  --button-y: 9px; /* Knap standard, lodret. */
+  --button-reduced-x: 11px; /* Knap reduced, vandret. */
+  --button-reduced-y: 4px; /* Knap reduced, lodret. */
+  --button-elevated-x: 22px; /* Knap elevated, vandret. */
+  --button-elevated-y: 12px; /* Knap elevated, lodret. */
+  --button-super-x: 31px; /* Knap super, vandret. */
+  --button-super-y: 18px; /* Knap super, lodret. */
+  --radius-tile: 0px; /* Tiles er skarpe i hjørnerne. Formen kommer fra luften imellem. */
+  --radius-focus: 5px; /* Rækker i søgeresultater og små blokknapper. */
+  --radius-block: 8px; /* Blokknap standard og små billeder. */
+  --radius-block-elevated: 10px; /* Blokknap elevated. */
+  --radius-control: 11px; /* Felter og dropdowns. */
+  --radius-block-super: 12px; /* Blokknap super. */
+  --radius-pill: 980px; /* Alle almindelige knapper. */
+  --nav-height: 44px; /* Topbjælkens højde. */
+  --content-max: 1024px; /* Ydre bredde på topbjælke og footer, inklusive content-gutter. */
+  --tile-min-height: 580px; /* Mindste højde på begge tile-størrelser. */
+  --media-width: 930px; /* Mediekort på desktop, format 16:9. */
+  --dot-size: 8px; /* Prik i DotNav, med 8px luft på alle sider. */
+  --bp-small: 734px; /* Til og med: mobil. Tiles i én kolonne. Skriv tallet direkte i @media. */
+  --bp-nav: 833px; /* Til og med: topbjælken folder sammen til menu. */
+  --bp-medium: 1068px; /* Til og med: tablet, mindre typografi. */
+  --bp-large: 1441px; /* Fra og med: stor desktop. */
+  --opacity-disabled: 0.42; /* Deaktiveret knap eller link. Kilden bruger 0.36 på mørk. */
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --text-tile-headline: 600 56px/1.071 var(--font-display); /* Overskrift i stor tile. 48px under 1069px, 32px under 735px. */
+  --text-headline: 600 48px/1.083 var(--font-display); /* Sideoverskrift. 40px under 1069px, 32px under 735px. */
+  --text-promo-headline: 600 40px/1.1 var(--font-display); /* Overskrift i halv tile. 32px under 1069px. */
+  --text-callout: 600 32px/1.125 var(--font-display); /* Fremhævet udsagn. 28px under 1069px, 24px under 735px. */
+  --text-tile-subhead: 400 28px/1.143 var(--font-display); /* Underlinje i stor tile. 24px under 1069px, 19px under 735px. */
+  --text-menu-link: 600 24px/1.167 var(--font-display); /* Store links i åben menu. */
+  --text-promo-subhead: 400 21px/1.19 var(--font-display); /* Underlinje i halv tile. 19px under 1069px. */
+  --text-tile-callout: 400 19px/1.211 var(--font-display); /* Lille linje under en overskrift, i glyph-gray-secondary. */
+  --text-body: 400 17px/1.471 var(--font-text); /* Brødtekst. */
+  --text-cta-large: 400 17px/1.176 var(--font-text); /* Knaptekst i elevated og super. */
+  --text-body-reduced: 400 14px/1.429 var(--font-text); /* Kompakt brødtekst. */
+  --text-cta: 400 14px/1.286 var(--font-text); /* Knaptekst i standardstørrelse. */
+  --text-cta-strong: 600 14px/1.286 var(--font-text); /* Titel under mediekort. */
+  --text-caption: 400 12px/1.333 var(--font-text); /* Fodnoter, footer og juridisk tekst. */
+  --text-caption-strong: 600 12px/1.333 var(--font-text); /* Kolonneoverskrifter i footer. */
+  --text-nav-text: 400 12px/1 var(--font-text); /* Links i topbjælken. */
+}
+.tile-headline {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1.071;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.headline {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.083;
+  font-weight: 600;
+  letter-spacing: -0.002em;
+}
+.promo-headline {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0em;
+}
+.callout {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.125;
+  font-weight: 600;
+  letter-spacing: 0.002em;
+}
+.tile-subhead {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.143;
+  font-weight: 400;
+  letter-spacing: 0.007em;
+}
+.menu-link {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.167;
+  font-weight: 600;
+  letter-spacing: 0.009em;
+}
+.promo-subhead {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.19;
+  font-weight: 400;
+  letter-spacing: 0.011em;
+}
+.tile-callout {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.211;
+  font-weight: 400;
+  letter-spacing: 0.012em;
+}
+.body {
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.471;
+  font-weight: 400;
+  letter-spacing: -0.022em;
+}
+.cta-large {
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.176;
+  font-weight: 400;
+  letter-spacing: -0.022em;
+}
+.body-reduced {
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 1.429;
+  font-weight: 400;
+  letter-spacing: -0.016em;
+}
+.cta {
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 1.286;
+  font-weight: 400;
+  letter-spacing: -0.016em;
+}
+.cta-strong {
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 1.286;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+}
+.caption {
+  font-family: var(--font-text);
+  font-size: 12px;
+  line-height: 1.333;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.caption-strong {
+  font-family: var(--font-text);
+  font-size: 12px;
+  line-height: 1.333;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.nav-text {
+  font-family: var(--font-text);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}

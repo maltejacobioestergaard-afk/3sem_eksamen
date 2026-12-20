@@ -1,0 +1,35 @@
+/* bisview.css - designsystemet "Apple-inspireret" lagt på Streamlit.
+   Farver og skrift kommer fra tokens.css (indlæses før denne fil). */
+
+/* Topbjælken er gennemskinnelig med sløring, uden streg (NavBar) */
+[data-testid="stHeader"] { background: var(--nav-background);
+  backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px); }
+.block-container { padding-top: 2.5rem; padding-bottom: 0; }
+
+/* Skrift: display-stil fra 19px og op, text-stil under. Tæt spatiering på småt */
+.stApp { font-family: var(--font-text); color: var(--glyph-gray); letter-spacing: -0.016em; }
+.st-key-brand p { font: 600 21px/1.19 var(--font-display); letter-spacing: -0.022em; margin: 0; }
+.st-key-svar h4 { font: 600 28px/1.143 var(--font-display); letter-spacing: 0.007em; padding: 0 0 6px; }
+.st-key-svar p { font: var(--text-body-reduced); color: var(--glyph-gray-secondary); }
+
+/* Søgefeltet: stort og roligt felt (fill-gray-quaternary) */
+.st-key-søg input { font: var(--text-body); padding: 10px 14px; }
+.st-key-søg [data-baseweb="input"] { background: var(--fill-gray-quaternary); }
+
+/* Sekundære knapper: blå kant og blå tekst, fyldes blåt ved hover (Button --secondary) */
+button[kind="secondary"] { border: 1px solid var(--glyph-blue); color: var(--glyph-blue); background: none; }
+button[kind="secondary"]:hover { background: var(--fill-blue-hover); color: var(--on-fill-blue); }
+/* Tertiære knapper er tekstlinks (TextLink) */
+button[kind="tertiary"] { color: var(--glyph-blue); }
+
+/* Filter-chips er neutrale piller (Button --neutral --reduced) */
+[class*="st-key-chip_"] button { background: var(--fill-gray); color: var(--on-fill-gray);
+  border: 0; min-height: 0; padding: 4px 12px; }
+[class*="st-key-chip_"] button:hover { background: var(--fill-gray-hover); color: var(--on-fill-gray); }
+[class*="st-key-chip_"] button p { font: var(--text-cta); }
+
+/* Fokus er altid en 2px blå ramme */
+button:focus-visible, input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+/* Sluk bevægelse, når brugeren har slået Reducer bevægelse til */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

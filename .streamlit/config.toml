@@ -1,0 +1,22 @@
+# Tema efter designsystemet "Apple-inspireret" (værdier fra stil/tokens.css)
+[theme]
+base = "light"
+primaryColor = "#0071e3"              # fill-blue: blå betyder, at man kan klikke
+backgroundColor = "#ffffff"           # fill
+secondaryBackgroundColor = "#f5f5f7"  # fill-tertiary
+textColor = "#1d1d1f"                 # glyph-gray
+linkColor = "#0066cc"                 # glyph-blue
+linkUnderline = false
+borderColor = "#d2d2d7"               # fill-gray-tertiary
+showWidgetBorder = false
+dataframeBorderColor = "#e8e8ed"
+dataframeHeaderBackgroundColor = "#f5f5f7"
+font = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+headingFontWeights = 600              # overskrifter 600, alt andet 400
+baseRadius = "11px"                   # radius-control: felter og dropdowns
+buttonRadius = "full"                 # radius-pill: knapper er piller
+greenColor = "#03a10e"
+redColor = "#e30000"
+blueColor = "#0071e3"
+yellowColor = "#ffe045"
+yellowBackgroundColor = "#fffef2"
