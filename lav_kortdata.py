@@ -16,7 +16,7 @@ KOLONNER = {"Cvr": "cvr", "Navn": "navn", "adresse": "adresse", "Postnummer": "p
             "Revenue": "omsaetning", "AverageNumberOfEmployees": "ansatte"}
 
 # 1. Kun aktive virksomheder i Aarhus Kommune
-df = pd.read_csv("data/Samlet.csv", dtype={"Cvr": str, "Postnummer": str})
+df = pd.read_csv("Opbygning af data/Samling af CSV/Samlet.csv", dtype={"Cvr": str, "Postnummer": str})
 df = df[(df["kommuneNavn"].str.upper() == "AARHUS") & (df["StatusKategori"] == "Aktiv")]
 print(len(df), "aktive virksomheder i Aarhus")
 
@@ -24,8 +24,8 @@ print(len(df), "aktive virksomheder i Aarhus")
 df["regnskabsaar"] = pd.to_datetime(df["SlutDato"], errors="coerce").dt.year
 df = df.rename(columns=KOLONNER)[[*KOLONNER.values(), "regnskabsaar"]]
 
-# 3. Koordinater fra Sebastians fil, koblet på CVR (én række pr. CVR)
-koord = pd.read_csv("radar_api/koordinater_aarhus.csv", dtype={"cvr": str},
+# 3. Koordinater fra OpenStreetMap (Opbygning af data/Koordinator), koblet på CVR (én række pr. CVR)
+koord = pd.read_csv("Opbygning af data/Koordinator/koordinater_aarhus.csv", dtype={"cvr": str},
                     usecols=["cvr", "lat", "lon", "praecision"])
 df = df.merge(koord.drop_duplicates("cvr"), on="cvr", how="left")
 
