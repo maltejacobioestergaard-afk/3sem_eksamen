@@ -26,7 +26,7 @@ samlet = pd.merge(
 ).drop(columns="cvr")
 
 # Tilføj koordinater (lat/lon) fra OpenStreetMap
-Koordinater = pd.read_csv("radar_api/koordinater_aarhus.csv", usecols=["cvr", "lat", "lon"])
+Koordinater = pd.read_csv("../Koordinator/koordinater_aarhus.csv", usecols=["cvr", "lat", "lon"])
 Koordinater = Koordinater.drop_duplicates("cvr")
 
 samlet = pd.merge(

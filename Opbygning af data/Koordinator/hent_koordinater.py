@@ -1,12 +1,12 @@
 # Henter koordinater til alle adresser i Aarhus Kommune fra OpenStreetMap (Overpass API).
-# Gratis, intet login, ét kald. Kør selv inde fra radar_api:  python hent_koordinater.py
+# Gratis, intet login, ét kald. Kør selv inde fra mappen Koordinator:  python hent_koordinater.py
 # Resultat: koordinater_aarhus.csv med cvr, navn, branche, postnr, adresse, lat, lon
 import requests
 import pandas as pd
 
 # Område (syd, vest, nord, øst) der dækker Aarhus Kommune, så OSM ikke skal søge i hele verden
 OMRAADE = "56.00,9.95,56.33,10.45"
-DATA = "../Samlet.csv"
+DATA = "../Samling af CSV/Samlet.csv"
 URL = "https://overpass-api.de/api/interpreter"
 # Overpass kræver, at man siger hvem man er (standard-navnet fra requests bliver afvist)
 HEADERS = {"User-Agent": "radar-eksamensprojekt/1.0"}
