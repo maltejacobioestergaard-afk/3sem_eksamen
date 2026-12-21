@@ -44,7 +44,8 @@ def companies(zipcode: str = None, industry: str = None, min_employees: float = 
         if sort not in df.columns:
             raise HTTPException(400, "Kan ikke sortere efter " + sort)
         vis = vis.sort_values(sort, ascending=not descending)
-
+    if maxSize < 1 or offset < 0:
+        raise HTTPException(400, "maxSize skal være mindst 1, og offset må ikke være negativ")
     side = vis.iloc[offset:offset + maxSize]
     return {"hitsTotal": len(vis), "hitsReturned": len(side),
             "maxSize": maxSize, "offset": offset, "companies": til_json(side)}

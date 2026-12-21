@@ -50,7 +50,7 @@ POSTNUMRE = {
 # [4] Hovedgrupper i hverdagsord. En branche kommer i den FØRSTE gruppe,
 # hvor et af ordene står i det officielle branchenavn. Resten bliver "Andet".
 HOVEDGRUPPER = {
-    "Mad og drikke": ["restaurant", "café", "cafe", "bar", "udskænkning", "catering",
+    "Mad og drikke": ["restaurant", "café", "cafe", "udskænkning", "catering",
                       "madbod", "kantine", "servering"],
     "Hoteller, rejser og transport": ["hotel", "overnatning", "camping", "rejse", "transport",
                                       "taxi", "fragt", "flytning", "post", "kurér", "lager"],
