@@ -32,8 +32,7 @@ python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
-
-`api.py` skal bruge en `.env`-fil med login til BisView. Den må **aldrig** committes, og det samme gælder `venv/`. Begge står i `.gitignore`.
+`.env`-filen skal have login til BisView (bruges af `api.py`) og nøglen til vores eget API: `BISVIEW_API_KEY=...`. Lav nøglen med `python -c "import secrets; print(secrets.token_urlsafe(32))"`. `.env` må **aldrig** committes, og det samme gælder `venv/`. Begge står i `.gitignore`.
 
 ## Data
 
@@ -61,7 +60,7 @@ Scriptet tager de aktive virksomheder i Aarhus fra `Opbygning af data/Samling af
 
 Eksempel: `/companies?zipcode=8000&industry=bager&sort=resultat`
 
-Hvis et CVR ikke findes, svarer API'et 404. Hvis en parameter er forkert, svarer det 400.
+Alle kald skal sende nøglen i headeren `x-api-key`. Mangler nøglen, svarer API'et 422, og er den forkert, svarer det 401. Hvis et CVR ikke findes, svarer det 404, og hvis en parameter er forkert, svarer det 400.
 
 ## Sådan kører man det
 
