@@ -7,6 +7,8 @@ Tre endpoints:
   GET /companies/DK-{cvr}     én virksomhed (popuppen)
   GET /statistics             antal og overskud pr. postnr eller branche
 
+Kræver BISVIEW_API_KEY i .env. Alle kald sender nøglen i headeren x-api-key.
+
 Kør:   uvicorn server:app --reload
 Prøv:  http://127.0.0.1:8000/docs
 """
@@ -14,12 +16,25 @@ import json
 import os
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from dotenv import load_dotenv
+from fastapi import Depends, FastAPI, Header, HTTPException
+
+load_dotenv()
+API_KEY = os.environ.get("BISVIEW_API_KEY")
 
 DATAFIL = os.getenv("DATAFIL", "data/virksomheder_aarhus.csv")
 df = pd.read_csv(DATAFIL, dtype={"cvr": str, "postnr": str}, encoding="utf-8-sig")
 
-app = FastAPI(title="BisView API")
+
+def verify_api_key(x_api_key: str = Header()):
+    if x_api_key != API_KEY:
+        raise HTTPException(status_code=401, detail="Ugyldig API-nøgle")
+
+
+app = FastAPI(
+    title="BisView API",
+    dependencies=[Depends(verify_api_key)],
+)
 
 
 def til_json(tabel):
@@ -35,7 +50,7 @@ def companies(zipcode: str = None, industry: str = None, min_employees: float = 
     if zipcode:
         vis = vis[vis["postnr"] == zipcode]
     if industry:
-        vis = vis[vis["branche"].str.contains(industry, case=False, na=False)]
+        vis = vis[vis["branche"].str.contains(industry, case=False, na=False, regex=False)]
     if min_employees is not None:
         vis = vis[vis["ansatte"] >= min_employees]
     if has_financials is not None:
@@ -44,6 +59,7 @@ def companies(zipcode: str = None, industry: str = None, min_employees: float = 
         if sort not in df.columns:
             raise HTTPException(400, "Kan ikke sortere efter " + sort)
         vis = vis.sort_values(sort, ascending=not descending)
+
     if maxSize < 1 or offset < 0:
         raise HTTPException(400, "maxSize skal være mindst 1, og offset må ikke være negativ")
     side = vis.iloc[offset:offset + maxSize]

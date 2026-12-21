@@ -20,6 +20,7 @@ Data:   hentes fra vores API (server.py, start med `uvicorn server:app`), ét po
 """
 import difflib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -32,6 +33,10 @@ from branca.element import MacroElement
 from folium.utilities import JsCode
 from jinja2 import Template
 from streamlit_folium import st_folium
+from dotenv import load_dotenv
+
+load_dotenv()
+HEADERS = {"x-api-key": os.environ.get("BISVIEW_API_KEY")}
 
 MAPPE = Path(__file__).resolve().parent
 DATAFIL = MAPPE / "data" / "virksomheder_aarhus.csv"
@@ -147,12 +152,15 @@ def hent_fra_api():
     """Henter alle virksomheder fra vores API, ét postnr ad gangen.
     Returnerer None, hvis API'et ikke kører."""
     try:
-        statistik = requests.get(API_URL + "/statistics", timeout=30).json()
+        svar = requests.get(API_URL + "/statistics", headers=HEADERS, timeout=30)
     except requests.ConnectionError:
         return None
+    if svar.status_code != 200:
+        print("API'et afviste kaldet (", svar.status_code, ") - bruger CSV i stedet")
+        return None
     dele = []
-    for raekke in statistik:
-        svar = requests.get(API_URL + "/companies", timeout=30,
+    for raekke in svar.json():
+        svar = requests.get(API_URL + "/companies", headers=HEADERS, timeout=30,
                             params={"zipcode": raekke["postnr"], "maxSize": 100000})
         dele.append(pd.DataFrame(svar.json()["companies"]))
     return pd.concat(dele, ignore_index=True)

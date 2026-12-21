@@ -9,17 +9,20 @@ Kør:  pytest -v
 import os
 
 os.environ["DATAFIL"] = os.path.join(os.path.dirname(__file__), "test_data.csv")
+os.environ["BISVIEW_API_KEY"] = "test-noegle"  # før server importeres!
 
 from fastapi.testclient import TestClient  # noqa: E402
 from server import app  # noqa: E402
 
-client = TestClient(app)
+client = TestClient(app, headers={"x-api-key": "test-noegle"})
 
 
 # --- /companies: filtre, sortering og sider ---
 
-def test_alle_virksomheder():
+def test_alle_virksomheder_og_noegle():
     assert client.get("/companies").json()["hitsTotal"] == 4
+    assert TestClient(app).get("/companies").status_code == 422  # uden nøgle
+    assert TestClient(app).get("/companies", headers={"x-api-key": "forkert"}).status_code == 401
 
 
 def test_filtrer_paa_postnr():
